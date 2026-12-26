@@ -7,16 +7,16 @@
 - ✅ 已完成：12-26-2026 补根 .gitignore、移除 pyc、分阶段提交并推送 miniprogram-prototype（94 文件）、修正根 README / scripts/README / 小程序 README 失效路径与完成度清单；Skill 文档（SKILL*.md、references/）、engine/（config.py 609 行 + rules.py 490 行）、后端 Go ≈5000 行（含 9 个测试文件）、运营后台 React/TS ≈4400 行、database/schema.sql（10 张表）。
 - ▶️ 进行中：无。
 - ⏸️ 待办：见"待解决问题"。
-- ❓ 待确认：miniapp/ 小程序前端是否另仓开发？是否继续推进小程序？
+- ❓ 待确认：无。
 
 ## 决策记录（实时维护）
 - [12-26-2026 18:31:24] 提交整理｜背景：原型未入库、缺 .gitignore、pyc 曾被提交｜结论：先补根 .gitignore（忽略 .DS_Store/pyc/.gstack/node_modules/dist/.env），再分阶段提交 miniprogram-prototype，随后更新两份 README 失效内容｜来源：用户
+- [12-27-2026 00:46:39] 小程序前端位置｜背景：本仓库无 miniapp/，README 引用失效｜结论：前端在独立仓库 https://github.com/costa92/picturebook-miniapp（本机 ~/code/picturebook-workflow/repos/picturebook-miniapp），本仓库只放后端/后台/DB，README 链接指向该仓库｜来源：用户选“前端在别处”，路径由 AI 本机查到
 
 ## 待解决问题
-1. 小程序前端 miniapp/ 不在仓库，backend/README.md 引用的 miniapp/docs/OPERATIONS-ADMIN-API.md 缺失（待确认来源）。
-2. design-mockups/ 为空目录（git 不跟踪）。
-3. miniprogram-prototype/README.md 的"开发计划 Phase"与成本估算段仍是旧内容，未核对。
-4. engine 与小程序/Go 后端是否有调用关系未确认。
+1. design-mockups/ 为空目录（git 不跟踪）。
+2. miniprogram-prototype/README.md 的"开发计划 Phase"与成本估算段仍是旧内容，未核对。
+3. engine 与小程序/Go 后端是否有调用关系未确认。
 
 ## 工作文件集
 - doc/项目纪要-costa.md

@@ -13,7 +13,7 @@ miniprogram-prototype/
 └── design-mockups/  # 暂为空（git 不跟踪空目录）
 ```
 
-> 微信小程序前端（`miniapp/`）**不在本仓库**。后端 README 引用的 `miniapp/docs/OPERATIONS-ADMIN-API.md` 随之缺失，待确认来源。
+> 微信小程序前端**不在本仓库**，位于独立仓库 [costa92/picturebook-miniapp](https://github.com/costa92/picturebook-miniapp)；运营后台接口契约见该仓库 `docs/OPERATIONS-ADMIN-API.md`。
 
 ## 🚀 快速开始
 
@@ -72,7 +72,7 @@ docker-compose up -d
 
 ### 前端文档
 
-- 小程序前端不在本仓库，暂无文档
+- [小程序前端仓库](https://github.com/costa92/picturebook-miniapp) - 独立仓库，文档见其 README
 
 ## 🎯 核心功能
 
@@ -92,7 +92,7 @@ docker-compose up -d
 ### 🔨 待实现
 - [ ] TTS 音频生成（后端 README：当前未实现）
 - [ ] 阅读事件埋点（统计接口暂返回 `dataAvailable:false`）
-- [ ] 微信小程序前端（不在本仓库，待确认）
+- [x] 微信小程序前端：独立仓库 picturebook-miniapp（不在本仓库）
 
 ## 🛠️ 技术栈
 

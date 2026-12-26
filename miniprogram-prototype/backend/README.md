@@ -34,7 +34,7 @@ docker compose up --build -d postgres api
 - `/v1/admin/auth/login`、`/refresh`、`/logout`、`/me`：运营人员身份。
 - `/v1/admin/*`：需要管理端 JWT 和对应权限。提供绘本、页面、素材、分类、推荐、汉字、反馈、用户、统计和审计接口。
 
-完整请求与响应见 [运营后台接口契约](../miniapp/docs/OPERATIONS-ADMIN-API.md)。小程序真实模式已接入公开内容接口，本机开发地址为 `http://localhost:18090/v1`；真机需要配置 HTTPS 合法域名。TTS 任务是可选能力，当前未实现。阅读事件埋点尚未接入，相关统计返回 `dataAvailable:false` 或空值。
+完整请求与响应见 [运营后台接口契约](https://github.com/costa92/picturebook-miniapp/blob/master/docs/OPERATIONS-ADMIN-API.md)。小程序真实模式已接入公开内容接口，本机开发地址为 `http://localhost:18090/v1`；真机需要配置 HTTPS 合法域名。TTS 任务是可选能力，当前未实现。阅读事件埋点尚未接入，相关统计返回 `dataAvailable:false` 或空值。
 
 ## 验证
 

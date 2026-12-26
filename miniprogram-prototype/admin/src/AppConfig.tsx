@@ -123,15 +123,15 @@ export function AppConfig({ section, user, onError }: { section: AppConfigSectio
   const active: ConfigKey = page.config === 'overview' ? 'tabBar' : page.config
   const [drafts, setDrafts] = useState<Configs | null>(null)
   const [saved, setSaved] = useState<Configs | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [loadedFor, setLoadedFor] = useState<AppConfigSection | null>(null)
+  const loading = section !== 'coverage' && loadedFor !== section
   const [saving, setSaving] = useState(false)
   const [notice, setNotice] = useState<{ section: AppConfigSection; text: string } | null>(null)
   const currentNotice = notice?.section === section ? notice.text : ''
   function showNotice(text: string) { setNotice({ section, text }) }
   const editable = can(user, 'app-config:write')
   useEffect(() => {
-    if (section === 'coverage') { setLoading(false); return }
-    setLoading(true)
+    if (section === 'coverage') return
     let mounted = true
     Promise.all(configs.map(config => api<Configs[ConfigKey]>(`/app-config/${config.path}`))).then(results => {
       if (!mounted) return
@@ -140,7 +140,7 @@ export function AppConfig({ section, user, onError }: { section: AppConfigSectio
       loaded.home.sections = normalizeSectionIcons(loaded.home.sections)
       loaded.learning.sections = normalizeSectionIcons(loaded.learning.sections)
       setDrafts(clone(loaded)); setSaved(loaded)
-    }).catch(error => { if (mounted) onError(error.message) }).finally(() => { if (mounted) setLoading(false) })
+    }).catch(error => { if (mounted) onError(error.message) }).finally(() => { if (mounted) setLoadedFor(section) })
     return () => { mounted = false }
   }, [onError, section])
   function update<K extends ConfigKey>(key: K, value: Configs[K]) {

@@ -1,0 +1,76 @@
+# 旧版配置示例：当前服务不读取此文件，请使用 ../.env.example 中的环境变量。
+# 服务器配置
+server:
+  host: "0.0.0.0"
+  port: 8080
+  environment: "development"  # development / production
+
+# 数据库配置
+database:
+  host: "localhost"
+  port: 5432
+  user: "postgres"
+  password: "your_password"
+  dbname: "picturebook"
+  sslmode: "disable"
+  timezone: "Asia/Shanghai"
+  max_idle_conns: 10
+  max_open_conns: 100
+  conn_max_lifetime: 3600  # 秒
+
+# Redis 配置
+redis:
+  host: "localhost"
+  port: 6379
+  password: ""
+  db: 0
+  pool_size: 10
+
+# JWT 配置
+jwt:
+  secret: "your-super-secret-key-change-in-production"
+  expire_hours: 168  # 7天
+  refresh_expire_hours: 720  # 30天
+
+# 微信配置
+wechat:
+  appid: "your-wechat-appid"
+  secret: "your-wechat-secret"
+  grant_type: "authorization_code"
+
+# 日志配置
+log:
+  level: "info"  # debug / info / warn / error
+  filename: "logs/app.log"
+  max_size: 100  # MB
+  max_backups: 3
+  max_age: 28  # days
+  compress: true
+
+# 对象存储配置（阿里云OSS）
+asset_storage: "oss"
+oss:
+  endpoint: "oss-cn-hangzhou.aliyuncs.com"
+  access_key_id: "your-access-key-id"
+  access_key_secret: "your-access-key-secret"
+  bucket_name: "picturebook"
+  cdn_domain: "https://cdn.yourdomain.com"
+
+# TTS 配置（科大讯飞）
+tts:
+  provider: "xunfei"  # xunfei / baidu / wechat
+  app_id: "your-app-id"
+  api_key: "your-api-key"
+  api_secret: "your-api-secret"
+
+# 限流配置
+rate_limit:
+  enabled: true
+  requests_per_minute: 60
+  requests_per_hour: 1000
+
+# 缓存配置
+cache:
+  story_ttl: 3600  # 绘本缓存1小时
+  user_ttl: 1800   # 用户缓存30分钟
+  hot_story_ttl: 7200  # 热门绘本缓存2小时

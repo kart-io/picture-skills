@@ -12,12 +12,13 @@
 ## 决策记录（实时维护）
 - [12-26-2026 18:31:24] 提交整理｜背景：原型未入库、缺 .gitignore、pyc 曾被提交｜结论：先补根 .gitignore（忽略 .DS_Store/pyc/.gstack/node_modules/dist/.env），再分阶段提交 miniprogram-prototype，随后更新两份 README 失效内容｜来源：用户
 - [12-27-2026 00:46:39] 小程序前端位置｜背景：本仓库无 miniapp/，README 引用失效｜结论：前端在独立仓库 https://github.com/costa92/picturebook-miniapp（本机 ~/code/picturebook-workflow/repos/picturebook-miniapp），本仓库只放后端/后台/DB，README 链接指向该仓库｜来源：用户选“前端在别处”，路径由 AI 本机查到
+- [12-27-2026 01:04:31] engine 与 Go 后端关系｜背景：需确认 Python engine 是否被后端使用｜结论：无调用关系——Go 无 exec/python 引用，engine 无外部依赖且仅被两份 README 目录树提及，SKILL*.md 未引用；后端的 .py 仅是 seed 脚本（PIL）。engine 可独立导入（import engine 正常）｜来源：AI 核查
 
 ## 待解决问题
 0. admin `vite build` 失败（改动前同样失败）：src/configCoverage.ts 等 import 了 ../../miniapp/（前端在独立仓库 picturebook-miniapp，本仓库没有），需决定：软链/子模块/拷贝契约文件。tsc 与 npm test 不受影响。
 1. design-mockups/ 为空目录（git 不跟踪）。
 2. docs/architecture.md（设计稿，2026-02-02）仍含 Redis/Viper/Zap 规划与旧成本估算，与代码不符，未改（属历史设计稿，是否回写待定）。
-3. engine 与小程序/Go 后端是否有调用关系未确认。
+3. engine/ 在仓库内无任何调用方（SKILL 文档也未提及），是否保留/接入 SKILL 流程待定。
 
 ## 工作文件集
 - doc/项目纪要-costa.md

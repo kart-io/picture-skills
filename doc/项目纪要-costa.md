@@ -5,7 +5,7 @@
 
 ## 当前状态
 - ✅ 已完成：12-26-2026 补根 .gitignore、移除 pyc、分阶段提交并推送 miniprogram-prototype（94 文件）、修正根 README / scripts/README / 小程序 README 失效路径与完成度清单；Skill 文档（SKILL*.md、references/）、engine/（config.py 609 行 + rules.py 490 行）、后端 Go ≈5000 行（含 9 个测试文件）、运营后台 React/TS ≈4400 行、database/schema.sql（10 张表）。
-- ▶️ 进行中：无。12-27-2026 已验证：go test 全绿（含临时库跑 6 个集成测试）、admin 测试 7/7、tsc 通过、lint 0 警告（修了 AppConfig.tsx 的 set-state-in-effect）。
+- ▶️ 进行中：无。12-27-2026 已按代码核对并改写小程序 README 的技术栈、开发计划、成本估算。12-27-2026 已验证：go test 全绿（含临时库跑 6 个集成测试）、admin 测试 7/7、tsc 通过、lint 0 警告（修了 AppConfig.tsx 的 set-state-in-effect）。
 - ⏸️ 待办：见"待解决问题"。
 - ❓ 待确认：无。
 
@@ -16,7 +16,7 @@
 ## 待解决问题
 0. admin `vite build` 失败（改动前同样失败）：src/configCoverage.ts 等 import 了 ../../miniapp/（前端在独立仓库 picturebook-miniapp，本仓库没有），需决定：软链/子模块/拷贝契约文件。tsc 与 npm test 不受影响。
 1. design-mockups/ 为空目录（git 不跟踪）。
-2. miniprogram-prototype/README.md 的"开发计划 Phase"与成本估算段仍是旧内容，未核对。
+2. docs/architecture.md（设计稿，2026-02-02）仍含 Redis/Viper/Zap 规划与旧成本估算，与代码不符，未改（属历史设计稿，是否回写待定）。
 3. engine 与小程序/Go 后端是否有调用关系未确认。
 
 ## 工作文件集

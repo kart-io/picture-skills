@@ -101,10 +101,10 @@ docker-compose up -d
 - **框架**: Gin
 - **ORM**: GORM
 - **数据库**: PostgreSQL 14+
-- **缓存**: Redis 6+
-- **认证**: JWT
-- **配置**: Viper
-- **日志**: Zap
+- **认证**: JWT（golang-jwt/v5）
+- **对象存储**: 阿里云 OSS（可选，无凭证时写本地目录）
+- **配置**: 环境变量（`.env`）
+- 设计稿曾规划 Redis / Viper / Zap，当前 `go.mod` 均未引入
 
 ### 前端
 - **平台**: 微信小程序
@@ -113,7 +113,7 @@ docker-compose up -d
 
 ## 📊 数据库设计
 
-9张核心表：
+10 张表（9 张核心表 + `story_characters` 绘本-汉字关联）：
 
 1. **users** - 用户表
 2. **stories** - 绘本主表
@@ -153,6 +153,8 @@ docker-compose up -d
 
 ## 💰 成本估算
 
+> 以下为 2026-02 设计阶段的预估，**未按实际投入核算**。Redis 当前未使用；TTS 未实现，对应费用目前为 0。
+
 ### 开发成本
 - 前端开发: 20-25人天
 - 后端开发: 15-20人天
@@ -172,36 +174,30 @@ docker-compose up -d
 
 ## 📝 开发计划
 
-### Phase 1: 基础框架（1周）
-- [x] 项目初始化
-- [x] 数据库设计
-- [x] Go 后端框架
-- [x] 小程序框架
+> 设计阶段的原计划（7-10 周）。下方状态按 **本仓库后端** 的路由与测试核对（2026-12-27）；小程序页面实现位于 [前端仓库](https://github.com/costa92/picturebook-miniapp)，其完成度未在此核对。
 
-### Phase 2: 核心功能（2-3周）
-- [ ] 用户登录认证
-- [ ] 绘本列表和详情
-- [ ] 分类筛选
-- [ ] 搜索功能
+### Phase 1: 基础框架
+- [x] 项目初始化 / 数据库设计 / Go 后端框架
 
-### Phase 3: 增强功能（2-3周）
-- [ ] 多页绘本翻页
-- [ ] 收藏和历史
-- [ ] 音频播放
-- [ ] 个人中心
+### Phase 2: 核心功能
+- [x] 用户登录认证（微信登录 + JWT，`/auth/*`）
+- [x] 绘本列表和详情（`/stories`、`/stories/:id`）
+- [x] 分类筛选（`/taxonomies`）
+- [x] 搜索（`/stories?q=`，`public.go:26`）
 
-### Phase 4: 学习功能（1-2周）
-- [ ] 学习中心
-- [ ] 汉字卡片
-- [ ] 进度追踪
-- [ ] 成就系统
+### Phase 3: 增强功能
+- [x] 绘本分页内容（`/stories/:id/pages`）
+- [x] 收藏和历史（`/user/favorites`、`/user/history`）
+- [ ] 音频播放：后端存储音频字段；TTS 生成未实现
+- [x] 个人中心（`/user/profile`、`/user/avatar`、`profile-layout`）
 
-### Phase 5: 测试优化（1周）
-- [ ] 功能测试
-- [ ] 性能优化
-- [ ] Bug修复
+### Phase 4: 学习功能
+- [x] 学习中心 / 汉字 / 进度（`/user/learning*`、`/characters`）
+- [x] 成就系统（`/user/achievements`）
 
-**总开发周期**: 7-10周
+### Phase 5: 测试优化
+- [x] 后端测试：`internal/api` 16 个用例通过（含需 `TEST_DATABASE_URL` 的 6 个集成测试，2026-12-27 临时库验证）
+- [ ] 性能优化 / 阅读事件埋点未做
 
 ## 📚 相关资源
 

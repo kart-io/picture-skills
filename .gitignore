@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# gstack 本地工具状态
+.gstack/
+
+# 依赖与构建产物
+node_modules/
+dist/
+
+# 密钥与本地配置
+.env
+!.env.example

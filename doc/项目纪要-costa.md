@@ -4,8 +4,8 @@
 - 约束：简体中文；文档驱动；日常 git 同步自动执行，force-push / reset --hard / 删除需许可。
 
 ## 当前状态
-- ✅ 已完成：Skill 文档（SKILL*.md、references/）、engine/（config.py 609 行 + rules.py 490 行）、后端 Go ≈5000 行（含 9 个测试文件）、运营后台 React/TS ≈4400 行、database/schema.sql（10 张表）。
-- ▶️ 进行中：补 .gitignore → 分阶段提交 → 更新 README。
+- ✅ 已完成：12-26-2026 补根 .gitignore、移除 pyc、分阶段提交并推送 miniprogram-prototype（94 文件）、修正根 README / scripts/README / 小程序 README 失效路径与完成度清单；Skill 文档（SKILL*.md、references/）、engine/（config.py 609 行 + rules.py 490 行）、后端 Go ≈5000 行（含 9 个测试文件）、运营后台 React/TS ≈4400 行、database/schema.sql（10 张表）。
+- ▶️ 进行中：无。
 - ⏸️ 待办：见"待解决问题"。
 - ❓ 待确认：miniapp/ 小程序前端是否另仓开发？是否继续推进小程序？
 
@@ -13,11 +13,10 @@
 - [12-26-2026 18:31:24] 提交整理｜背景：原型未入库、缺 .gitignore、pyc 曾被提交｜结论：先补根 .gitignore（忽略 .DS_Store/pyc/.gstack/node_modules/dist/.env），再分阶段提交 miniprogram-prototype，随后更新两份 README 失效内容｜来源：用户
 
 ## 待解决问题
-1. miniprogram-prototype/ 整体未纳入 git（?? 状态），含 admin/node_modules 132M（已被 admin/.gitignore 忽略）。
-2. miniprogram-prototype/README.md 的目录树与"待实现"清单已过期：声称有 miniapp/，实际目录不存在；后端 API 实际已大量实现。
-3. 根 README 安装路径 `.claude/skills/picture-book-wizard` 在仓库中不存在（仓库根即 skill）。
-4. engine/__pycache__/*.pyc 曾被提交，现为删除状态；根目录无 .gitignore。
-5. design-mockups/ 为空目录。
+1. 小程序前端 miniapp/ 不在仓库，backend/README.md 引用的 miniapp/docs/OPERATIONS-ADMIN-API.md 缺失（待确认来源）。
+2. design-mockups/ 为空目录（git 不跟踪）。
+3. miniprogram-prototype/README.md 的"开发计划 Phase"与成本估算段仍是旧内容，未核对。
+4. engine 与小程序/Go 后端是否有调用关系未确认。
 
 ## 工作文件集
 - doc/项目纪要-costa.md

@@ -6,30 +6,14 @@
 
 ```
 miniprogram-prototype/
-├── docs/                    # 设计文档
-│   └── architecture.md      # 架构设计文档
-├── database/                # 数据库设计
-│   ├── schema.sql           # 数据库表结构
-│   └── seed_data.sql        # 测试数据
-├── backend/                 # Go 后端
-│   ├── cmd/                 # 入口文件
-│   ├── internal/            # 内部代码
-│   ├── pkg/                 # 公共包
-│   ├── api/                 # API 路由
-│   ├── configs/             # 配置文件
-│   ├── go.mod               # Go 依赖
-│   ├── Dockerfile           # Docker 镜像
-│   ├── docker-compose.yml   # Docker 编排
-│   └── README.md            # 后端文档
-└── miniapp/                 # 微信小程序
-    ├── pages/               # 页面
-    ├── components/          # 组件
-    ├── utils/               # 工具函数
-    ├── services/            # 服务层
-    ├── app.js               # 小程序入口
-    ├── app.json             # 全局配置
-    └── README.md            # 小程序文档
+├── docs/        # architecture.md、UI-Design-System.md
+├── database/    # schema.sql（10 张表）、seed_data.sql
+├── backend/     # Go + Gin + GORM + PostgreSQL，详见 backend/README.md
+├── admin/       # React + TS + Vite 运营后台，详见 admin/README.md
+└── design-mockups/  # 暂为空（git 不跟踪空目录）
 ```
+
+> 微信小程序前端（`miniapp/`）**不在本仓库**。后端 README 引用的 `miniapp/docs/OPERATIONS-ADMIN-API.md` 随之缺失，待确认来源。
 
 ## 🚀 快速开始
 
@@ -67,12 +51,12 @@ docker-compose up -d
 
 后端服务将在 `http://localhost:8080` 启动。
 
-### 3. 小程序导入
+### 3. 小程序导入（前端代码不在本仓库）
 
 1. 打开微信开发者工具
-2. 导入 `miniapp` 目录
+2. 导入小程序前端目录
 3. 填写你的 AppID
-4. 编辑 `miniapp/utils/request.js` 配置后端地址
+4. 编辑小程序前端的 `utils/request.js`（前端不在本仓库） 配置后端地址
 5. 点击"编译"运行
 
 ## 📖 文档
@@ -84,70 +68,31 @@ docker-compose up -d
 ### 后端文档
 
 - [后端 README](backend/README.md) - Go 后端开发指南
-- API 接口：`http://localhost:8080/api/v1/*`
+- API 接口：`http://localhost:18090/v1/*`（Docker 默认，见 backend/README.md）
 
 ### 前端文档
 
-- [小程序 README](miniapp/README.md) - 微信小程序开发指南
+- 小程序前端不在本仓库，暂无文档
 
 ## 🎯 核心功能
 
-### ✅ 已实现（原型代码）
+### ✅ 已实现（以 backend/README.md 与代码为准）
 
 **后端 (Go + PostgreSQL)**
-- [x] 数据库设计（9张表）
-- [x] 项目框架搭建
-- [x] 配置管理
-- [x] Docker 容器化
-- [x] 数据模型定义
+- [x] 数据库设计与启动时自动迁移
+- [x] 微信登录（jscode2session）、JWT access/refresh、头像与昵称资料
+- [x] 小程序公开接口：首页、绘本、汉字；互动、学习、通知
+- [x] 首页 / 底部菜单 / 学习 / 个人页布局配置
+- [x] 运营后台接口：绘本、素材（OSS 或本地存储）、分类、推荐、用户、反馈
+- [x] Docker 容器化；9 个 Go 测试文件
 
-**前端 (微信小程序)**
-- [x] 项目结构设计
-- [x] 全局配置
-- [x] 网络请求封装
-- [x] 用户认证封装
-- [x] 本地存储封装
-- [x] 页面路由配置
+**运营后台 (React + TS)**
+- [x] 绘本、素材、分类、推荐、用户、应用配置管理页
 
-### 🔨 待实现（需继续开发）
-
-**后端**
-- [ ] API 接口实现
-  - [ ] 认证模块 (auth)
-  - [ ] 绘本管理 (stories)
-  - [ ] 用户管理 (users)
-  - [ ] 学习模块 (learning)
-  - [ ] 搜索引擎 (search)
-- [ ] 中间件实现
-  - [ ] JWT 认证
-  - [ ] 日志记录
-  - [ ] 限流保护
-  - [ ] CORS 处理
-- [ ] 业务逻辑层
-- [ ] 数据访问层
-- [ ] 微信登录集成
-- [ ] Redis 缓存集成
-- [ ] TTS 音频生成
-
-**前端**
-- [ ] 页面实现
-  - [ ] 首页
-  - [ ] 分类页
-  - [ ] 绘本详情页
-  - [ ] 搜索页
-  - [ ] 学习中心
-  - [ ] 个人中心
-- [ ] 组件实现
-  - [ ] 绘本卡片
-  - [ ] 翻页组件
-  - [ ] 音频播放器
-  - [ ] 汉字卡片
-- [ ] 业务逻辑
-  - [ ] 绘本浏览
-  - [ ] 收藏功能
-  - [ ] 阅读历史
-  - [ ] 学习进度
-  - [ ] 成就系统
+### 🔨 待实现
+- [ ] TTS 音频生成（后端 README：当前未实现）
+- [ ] 阅读事件埋点（统计接口暂返回 `dataAvailable:false`）
+- [ ] 微信小程序前端（不在本仓库，待确认）
 
 ## 🛠️ 技术栈
 

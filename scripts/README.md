@@ -35,7 +35,7 @@ Utility scripts for managing the Picture Book Wizard skill documentation.
 ## Usage
 
 ```bash
-cd .claude/skills/picture-book-wizard/scripts
+cd scripts
 ./doc-stats.sh
 ```
 

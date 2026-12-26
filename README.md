@@ -35,7 +35,7 @@ git clone https://github.com/kart-io/picture-skills.git
 
 2. Copy the skill to your Claude Code skills directory:
 ```bash
-cp -r picture-skills/.claude/skills/picture-book-wizard ~/.claude/skills/
+cp -r picture-skills ~/.claude/skills/picture-book-wizard
 ```
 
 3. The skill is now available in Claude Code.
@@ -82,20 +82,17 @@ Animal companions: cat, dog, rabbit, chick, duckling, etc.
 ### Project Structure
 
 ```
-picture-skills/
-├── .claude/skills/picture-book-wizard/
-│   ├── SKILL.md              # Skill definition (required)
-│   ├── engine/               # Python rule engine
-│   ├── scripts/              # Automation scripts
-│   ├── references/           # Reference materials
-│   │   ├── config/           # Configuration files
-│   │   ├── examples/         # Working examples
-│   │   └── guides/           # Documentation
-│   └── assets/               # Static resources
-│       └── templates/        # Output templates
-├── output/                   # Generated content
-│   └── picture-books/
-└── scripts/                  # Project utilities
+picture-skills/                  # 仓库根即 skill
+├── SKILL.md                  # Skill definition (required)
+├── SKILL-zh.md / SKILL-en.md # Full docs (zh / en)
+├── engine/                   # Python rule engine
+├── scripts/                  # Automation scripts
+├── references/               # Reference materials
+│   ├── config/
+│   ├── examples/
+│   └── guides/
+├── assets/templates/         # Output templates
+└── miniprogram-prototype/    # Companion mini-program prototype (Go backend + React admin)
 ```
 
 ### Output
@@ -113,7 +110,7 @@ Each output includes:
 
 ### Configuration
 
-Detailed configuration files are located in `.claude/skills/picture-book-wizard/references/config/`:
+Detailed configuration files are located in `references/config/`:
 
 | Category | Files |
 |----------|-------|
@@ -165,7 +162,7 @@ git clone https://github.com/kart-io/picture-skills.git
 
 2. 将技能复制到 Claude Code 技能目录：
 ```bash
-cp -r picture-skills/.claude/skills/picture-book-wizard ~/.claude/skills/
+cp -r picture-skills ~/.claude/skills/picture-book-wizard
 ```
 
 3. 技能现已在 Claude Code 中可用。
@@ -212,20 +209,17 @@ cp -r picture-skills/.claude/skills/picture-book-wizard ~/.claude/skills/
 ### 项目结构
 
 ```
-picture-skills/
-├── .claude/skills/picture-book-wizard/
-│   ├── SKILL.md              # 技能定义（必需）
-│   ├── engine/               # Python 规则引擎
-│   ├── scripts/              # 自动化脚本
-│   ├── references/           # 参考资料
-│   │   ├── config/           # 配置文件
-│   │   ├── examples/         # 示例
-│   │   └── guides/           # 文档
-│   └── assets/               # 静态资源
-│       └── templates/        # 输出模板
-├── output/                   # 生成内容
-│   └── picture-books/
-└── scripts/                  # 项目工具
+picture-skills/                  # 仓库根即 skill
+├── SKILL.md                  # 技能定义（必需）
+├── SKILL-zh.md / SKILL-en.md # 完整文档（中 / 英）
+├── engine/                   # Python 规则引擎
+├── scripts/                  # 自动化脚本
+├── references/               # 参考资料
+│   ├── config/
+│   ├── examples/
+│   └── guides/
+├── assets/templates/         # 输出模板
+└── miniprogram-prototype/    # 配套小程序原型（Go 后端 + React 运营后台）
 ```
 
 ### 输出
@@ -243,7 +237,7 @@ picture-skills/
 
 ### 配置
 
-详细配置文件位于 `.claude/skills/picture-book-wizard/references/config/`：
+详细配置文件位于 `references/config/`：
 
 | 类别 | 文件 |
 |------|------|

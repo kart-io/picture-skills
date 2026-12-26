@@ -1,0 +1,135 @@
+.mini-user-cell {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:160px;
+}
+.mini-user-cell strong {
+  color:#354b4e;
+  font-size:13px;
+}
+.mini-user-avatar {
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  object-fit:cover;
+  flex:none;
+}
+.mini-user-initial {
+  display:grid;
+  place-items:center;
+  background:#e7eeeb;
+  color:#66827d;
+  font-weight:700;
+}
+.user-detail-heading {
+  align-items:center;
+}
+.user-delete-button {
+  border:1px solid #e8c9c4;
+  background:#fff4f1;
+  color:#a84d42;
+}
+.user-delete-button:hover:not(:disabled) {
+  background:#fee8e2;
+}
+.user-profile {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:20px 24px;
+  margin-bottom:18px;
+}
+.user-profile .mini-user-avatar {
+  width:58px;
+  height:58px;
+  font-size:22px;
+}
+.user-profile>div {
+  display:grid;
+  gap:7px;
+}
+.user-profile strong {
+  color:#30474b;
+  font-size:17px;
+}
+.user-profile span {
+  color:#879995;
+  font-size:12px;
+}
+.user-stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:23px;
+}
+.user-stats>div {
+  padding:18px 20px;
+  display:grid;
+  gap:8px;
+}
+.user-stats span {
+  color:#879996;
+  font-size:12px;
+}
+.user-stats strong {
+  font-size:27px;
+  color:#294146;
+}
+.user-tabs {
+  display:flex;
+  gap:25px;
+  padding:0 22px;
+  border-bottom:1px solid #e8eeea;
+}
+.user-tabs button {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:17px 2px;
+  border:0;
+  border-bottom:2px solid transparent;
+  background:none;
+  color:#819390;
+  font-size:13px;
+  font-weight:700;
+}
+.user-tabs button.active {
+  border-bottom-color:#cb7455;
+  color:#bd6a4c;
+}
+.favorite-cover {
+  width:35px;
+  height:42px;
+  border-radius:5px;
+  object-fit:cover;
+}
+.favorite-cover-empty {
+  display:grid;
+  place-items:center;
+  background:#f1e9e3;
+  color:#bd907b;
+}
+.user-confirm-label {
+  display:grid;
+  gap:8px;
+  font-size:12px;
+  font-weight:700;
+  color:#536a69;
+}
+.user-confirm-label input {
+  border:1px solid #dce6e2;
+  border-radius:8px;
+  padding:10px 12px;
+}
+.user-confirm-label input:focus {
+  outline:2px solid #d6a894;
+}
+@media(max-width:700px) {
+  .user-stats {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .user-detail-heading {
+    align-items:flex-start;
+  }
+}

@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+:root {
+  font-family:'DM Sans','Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;
+  color:#26363b;
+  background:#f7f8f6;
+  font-synthesis:none;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  min-width:320px;
+}
+button,input,select,textarea {
+  font:inherit;
+}
+button {
+  cursor:pointer;
+}
+button:disabled {
+  cursor:not-allowed;
+  opacity:.55;
+}
+a {
+  text-decoration:none;
+  color:inherit;
+}
+img {
+  display:block;
+  max-width:100%;
+}
+input,select,textarea {
+  outline:none;
+}
+input:focus,select:focus,textarea:focus {
+  border-color:#bd765d!important;
+  box-shadow:0 0 0 3px #bd765d22;
+}
+button:focus-visible,a:focus-visible {
+  outline:3px solid #d3896d;
+  outline-offset:2px;
+}

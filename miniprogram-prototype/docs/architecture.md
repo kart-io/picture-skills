@@ -178,7 +178,7 @@
 小程序                    Go后端                   数据库/缓存
   │                        │                         │
   ├─ GET /v1/stories ─────>│                         │
-  │   ?style=clay&age=5    │                         │
+  │ ?styleCode=clay&ageMin=5│                         │
   │                        ├─ PostgreSQL查询 ───────>│
   │                        │  (当前无 Redis 缓存层)   │
   │                        │<──── 查询结果 ──────────┤

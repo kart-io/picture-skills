@@ -85,7 +85,8 @@ Animal companions: cat, dog, rabbit, chick, duckling, etc.
 picture-skills/                  # 仓库根即 skill
 ├── SKILL.md                  # Skill definition (required)
 ├── SKILL-zh.md / SKILL-en.md # Full docs (zh / en)
-├── engine/                   # Python rule engine
+├── engine/                   # Python rule engine (`python3 -m engine validate "..."`)
+├── tests/                    # engine CLI tests
 ├── scripts/                  # Automation scripts
 ├── references/               # Reference materials
 │   ├── config/
@@ -212,7 +213,8 @@ cp -r picture-skills ~/.claude/skills/picture-book-wizard
 picture-skills/                  # 仓库根即 skill
 ├── SKILL.md                  # 技能定义（必需）
 ├── SKILL-zh.md / SKILL-en.md # 完整文档（中 / 英）
-├── engine/                   # Python 规则引擎
+├── engine/                   # Python 规则引擎（`python3 -m engine validate "..."`）
+├── tests/                    # engine CLI 测试
 ├── scripts/                  # 自动化脚本
 ├── references/               # 参考资料
 │   ├── config/

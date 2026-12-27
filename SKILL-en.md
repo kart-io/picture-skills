@@ -42,7 +42,7 @@ A professional picture book creation skill that generates bilingual (Chinese/Eng
 - **Nature**: `meadow`, `pond`, `rice-paddy`, `stars`, `forest`
 - **Cultural & Daily Life**: `kitchen`, `courtyard`, `market`, `temple`, `festival`, `grandma-room`, `kindergarten`
 
-**Extended Scenes**: System supports unlimited scenes through intelligent matching to core scenes.
+**Extended Scenes**: Two more defined scenes, `soccer-field` and `playground` (14 total, all built into the engine); any other scene is mapped to a core scene by intelligent matching.
 
 > **Full details**: `references/config/core/scenes.md`, `references/config/advanced/scene-matching.md`
 
@@ -117,6 +117,16 @@ A professional picture book creation skill that generates bilingual (Chinese/Eng
 ### Step 1: Parameter Validation
 
 Validate style, scene, and age/pages parameters. If missing, ask user to specify.
+
+**Validate with the engine (recommended)**: run inside the skill directory; prints JSON (`params` / `valid` / `errors` / `warnings`):
+
+```bash
+python3 -m engine validate "watercolor meadow 4"
+```
+
+- Exit 0 = valid; `params` already has pages and the default character filled in — use it directly.
+- Exit 1 = errors. **Style, age, character and content-safety errors must stop the flow and be reported to the user.** For an "unknown scene" error, do not reject — fall back to extended-scene matching (see `references/config/advanced/scene-matching.md`).
+- If the command cannot run (e.g. no Python), validate manually using the rules below.
 
 **Age-Driven Auto-Calculation**:
 - Ages 3-4: 1-3 pages, basic cognition

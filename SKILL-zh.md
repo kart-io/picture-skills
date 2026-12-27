@@ -42,7 +42,7 @@ argument-hint: "[风格] [场景] [年龄] [页数-可选] [角色-可选]"
 - **自然场景**: `meadow`（草地）、`pond`（池塘）、`rice-paddy`（稻田）、`stars`（星空）、`forest`（森林）
 - **文化与日常生活**: `kitchen`（厨房）、`courtyard`（庭院）、`market`（集市）、`temple`（寺庙）、`festival`（节日）、`grandma-room`（奶奶房间）、`kindergarten`（幼儿园）
 
-**扩展场景**: 系统通过智能匹配支持无限场景扩展至核心场景。
+**扩展场景**: 另有 `soccer-field`（足球场）、`playground`（操场）两个已定义场景（共 14 个，均在 engine 内置），其余场景通过智能匹配扩展至核心场景。
 
 > **完整详情**: `references/config/core/scenes.md`, `references/config/advanced/scene-matching.md`
 
@@ -117,6 +117,16 @@ argument-hint: "[风格] [场景] [年龄] [页数-可选] [角色-可选]"
 ### 步骤1: 参数验证
 
 验证风格、场景和年龄/页数参数。如果缺失，请求用户指定。
+
+**用 engine 校验（推荐）**：在 skill 目录下运行，输出 JSON（`params` / `valid` / `errors` / `warnings`）：
+
+```bash
+python3 -m engine validate "watercolor meadow 4"
+```
+
+- 退出码 0 = 通过；`params` 已自动补全页数与默认角色，可直接采用。
+- 退出码 1 = 有错误。**风格、年龄、角色、内容安全错误必须停止并告知用户**；**场景**报"未知场景"时不要直接拒绝，改走下方扩展场景的智能匹配（见 `references/config/advanced/scene-matching.md`）。
+- 命令无法运行（如无 Python）时，按下面的规则手动验证。
 
 **年龄驱动自动计算**:
 - 3-4岁: 1-3页，基础认知

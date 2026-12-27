@@ -9,7 +9,7 @@
 - **设计日期**: 2026-02-02
 - **技术栈**: 微信小程序原生 + Go + PostgreSQL
 
-> **2026-12-27 回写说明**：本文为 2026-02 设计稿，技术栈与成本已按代码回写；Redis / Viper / Zap / validator 为当初规划，当前 `go.mod` 均未引入。接口以 `/v1` 为前缀（非本文的 `/api`），搜索为 `GET /v1/stories?q=`，其余接口路径、第八章勾选状态仍为设计稿原貌，以 [backend/README.md](../backend/README.md) 与代码为准。
+> **2026-12-27 回写说明**：本文为 2026-02 设计稿，技术栈、成本、接口（2.2、3.x）与开发计划（第八章）已按 `backend/internal/api/router.go` 与测试回写；Redis / Viper / Zap / validator 为当初规划，当前未引入。接口权威来源是 [backend/README.md](../backend/README.md) 与代码。
 
 ## 一、系统架构
 
@@ -106,38 +106,48 @@
 
 ### 2.2 后端功能模块
 
-#### 模块1: 认证模块 (auth)
-- `POST /api/auth/login` - 微信登录
-- `POST /api/auth/refresh` - 刷新token
-- `GET /api/auth/userinfo` - 获取用户信息
+> 全部接口前缀 `/v1`（见 `router.go:77`）。小程序与运营后台使用不同 scope 的 JWT，不能互用。
 
-#### 模块2: 绘本管理 (stories)
-- `GET /api/stories` - 绘本列表（分页、筛选）
-- `GET /api/stories/:id` - 绘本详情
-- `GET /api/stories/:id/pages` - 获取所有页面
-- `POST /api/stories/:id/view` - 记录浏览次数
+#### 模块1: 认证 (auth)
+- `POST /v1/auth/login` - 微信登录（`code` 换 openid，返回 token 与已保存的头像昵称）
+- `POST /v1/auth/refresh` - 刷新 token
+- `POST /v1/user/profile` - 保存昵称；`POST /v1/user/avatar` - 上传头像（≤2MB，JPG/PNG/WebP）
+- 无 `GET /auth/userinfo`：资料随登录响应返回
 
-#### 模块3: 用户管理 (users)
-- `GET /api/users/favorites` - 我的收藏
-- `POST /api/users/favorites/:storyId` - 添加收藏
-- `DELETE /api/users/favorites/:storyId` - 取消收藏
-- `GET /api/users/history` - 阅读历史
-- `POST /api/users/history/:storyId` - 更新阅读记录
+#### 模块2: 绘本 (stories，公开读取，仅已发布)
+- `GET /v1/stories` - 列表。参数：`q`（中英标题模糊）、`styleCode`、`sceneCode`、`ageMin`、`ageMax`、`sort=hot|new`、分页
+- `GET /v1/stories/:id` - 详情，**页面内容随详情返回**（`pages`），并带 `nextStoryId`；无单独的 `/pages` 公开接口
+- `GET /v1/home` - 首页：分类、年龄段、推荐、热门、布局
+- `GET /v1/characters` - 汉字库
+- 浏览次数：公开接口不递增 `view_count`，无 `POST /view`
 
-#### 模块4: 学习模块 (learning)
-- `GET /api/learning/characters` - 已学汉字列表
-- `POST /api/learning/characters/:id` - 标记为已学
-- `GET /api/learning/progress` - 学习进度统计
-- `GET /api/learning/achievements` - 我的成就
+#### 模块3: 用户 (user，需小程序 token)
+- `GET /v1/user/favorites`、`PUT|DELETE /v1/user/favorites/:id` - 收藏
+- `GET|DELETE /v1/user/history` - 阅读历史（读取 / 清空）
+- `PUT /v1/user/stories/:id/progress` - 保存阅读进度
+- `GET|POST /v1/user/notifications`、`PUT .../:id/read`、`PUT .../read-all` - 通知
 
-#### 模块5: 搜索引擎 (search)
-- `GET /api/search` - 全文搜索
-- `GET /api/search/suggest` - 搜索建议
+#### 模块4: 学习 (learning)
+- `GET /v1/user/learning` - 学习进度
+- `PUT /v1/user/learning/:character` - 标记汉字掌握状态
+- `POST /v1/user/learning/time` - 累计学习时长
+- `GET /v1/user/achievements`、`POST /v1/user/achievements/check` - 成就列表 / 检查解锁
 
-#### 模块6: 分类筛选 (categories)
-- `GET /api/categories/styles` - 风格列表
-- `GET /api/categories/scenes` - 场景列表
-- `GET /api/categories/characters` - 角色列表
+#### 模块5: 搜索
+- 并入 `GET /v1/stories?q=`；**无**全文搜索引擎，**无** `/search/suggest`
+
+#### 模块6: 分类筛选
+- 通过 `GET /v1/home` 返回 `categories` / `ageGroups`，列表用 `styleCode`、`sceneCode` 过滤；无 `/categories/*` 公开接口
+- 运营端维护：`/v1/admin/taxonomies`
+
+#### 模块7: 应用配置与反馈
+- `GET /v1/app-config/{tab-bar,home-layout,learning-layout,profile-layout}` - 小程序读取
+- `POST /v1/feedback` - 提交反馈（限流）
+
+#### 模块8: 运营后台 (`/v1/admin/*`，需管理端 JWT + 权限)
+- 认证：`/auth/{login,refresh,logout,me}`；操作员：`/operators`
+- 内容：`/stories`（含 pages、validate、publish、unpublish、preview）、`/assets`、`/taxonomies`、`/featured-stories`、`/characters`
+- 运营：`/feedback`、`/users`、`/statistics/{overview,stories}`、`/audit-logs`、`/app-config/*`（读写）
 
 ## 三、数据流向
 
@@ -149,7 +159,7 @@
   │                        │                         │
   │<────── code ───────────┤                         │
   │                        │                         │
-  ├─ POST /api/auth/login─>│                         │
+  ├─ POST /v1/auth/login──>│                         │
   │   {code}               │                         │
   │                        ├─ 换取openid/session_key>│
   │                        │                         │
@@ -167,7 +177,7 @@
 ```
 小程序                    Go后端                   数据库/缓存
   │                        │                         │
-  ├─ GET /api/stories ────>│                         │
+  ├─ GET /v1/stories ─────>│                         │
   │   ?style=clay&age=5    │                         │
   │                        ├─ PostgreSQL查询 ───────>│
   │                        │  (当前无 Redis 缓存层)   │
@@ -277,35 +287,36 @@
 
 ## 八、开发计划
 
+> 设计稿原计划 7-10 周。下方为 **2026-12-27 按后端代码与测试** 核对的状态；小程序页面完成度在 [前端仓库](https://github.com/costa92/picturebook-miniapp)，此处未核对。
+
 ### Phase 1: 基础框架（1周）
 - ✅ 项目初始化
 - ✅ 数据库设计和初始化
 - ✅ Go后端框架搭建
-- ✅ 小程序框架搭建
+- ⬜ 小程序框架搭建（在独立前端仓库）
 
 ### Phase 2: 核心功能（2-3周）
 - ✅ 用户登录认证
 - ✅ 绘本列表和详情
 - ✅ 分类筛选
-- ✅ 搜索功能
+- ✅ 搜索功能（`?q=` 标题模糊匹配）
 
 ### Phase 3: 增强功能（2-3周）
-- ✅ 多页绘本翻页
+- ✅ 多页绘本翻页（页面随详情返回）
 - ✅ 收藏和历史
-- ✅ 音频播放
+- ⬜ 音频播放：后端存音频 URL；TTS 生成未实现
 - ✅ 个人中心
 
 ### Phase 4: 学习功能（1-2周）
 - ✅ 学习中心
-- ✅ 汉字卡片
+- ✅ 汉字卡片（`/v1/characters`）
 - ✅ 进度追踪
 - ✅ 成就系统
 
 ### Phase 5: 测试优化（1周）
-- ✅ 功能测试
-- ✅ 性能优化
-- ✅ Bug修复
-- ✅ 上线准备
+- ✅ 后端功能测试（`internal/api` 16 个用例通过，含 6 个需 PostgreSQL 的集成测试）
+- ⬜ 性能优化（无缓存层；阅读事件埋点未接入）
+- ⬜ Bug修复 / 上线准备：未核对
 
 **总开发周期**: 7-10周
 

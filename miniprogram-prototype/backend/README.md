@@ -36,6 +36,22 @@ docker compose up --build -d postgres api
 
 完整请求与响应见 [运营后台接口契约](https://github.com/costa92/picturebook-miniapp/blob/master/docs/OPERATIONS-ADMIN-API.md)。小程序真实模式已接入公开内容接口，本机开发地址为 `http://localhost:18090/v1`；真机需要配置 HTTPS 合法域名。TTS 任务是可选能力，当前未实现。阅读事件埋点尚未接入，相关统计返回 `dataAvailable:false` 或空值。
 
+## 运营命令行 pbcli
+
+`cmd/cli` 是运营后台的命令行客户端，只通过 `/v1/admin` HTTP 接口访问，权限、审计日志和 `If-Match` 并发控制都由服务端负责。设计与命令清单见 [docs/cli-design.md](../docs/cli-design.md)。
+
+```bash
+go build -o pbcli ./cmd/cli            # 或 go run ./cmd/cli <命令>
+export PBCLI_ACCOUNT='owner@example.com'
+read -rs PBCLI_PASSWORD && export PBCLI_PASSWORD   # 密码不要写在命令行参数里
+./pbcli whoami
+./pbcli stories import story.json      # 上传素材 → 建绘本 → 逐页添加 → 可选发布
+./pbcli stories list --q 种子 --all
+./pbcli api GET /admin/statistics/overview   # 任意有权限的接口
+```
+
+默认 API 为 `http://localhost:18090/v1`，用 `--api` 或 `PBCLI_API` 改。删除类命令必须加 `--yes`。退出码：0 成功 / 1 失败 / 2 用法错误 / 3 未登录或无权限。CLI 不进 Docker 镜像（`Dockerfile` 只构建 `cmd/server`）。
+
 ## 验证
 
 ```bash

@@ -9,6 +9,8 @@ miniprogram-prototype/
 ├── docs/        # architecture.md、UI-Design-System.md
 ├── database/    # schema.sql（10 张表）、seed_data.sql
 ├── backend/     # Go + Gin + GORM + PostgreSQL，详见 backend/README.md
+│   ├── cmd/server   # API 服务
+│   └── cmd/cli      # pbcli 运营命令行（docs/cli-design.md）
 ├── admin/       # React + TS + Vite 运营后台，详见 admin/README.md
 └── design-mockups/  # 暂为空（git 不跟踪空目录）
 ```
@@ -84,7 +86,8 @@ docker-compose up -d
 - [x] 小程序公开接口：首页、绘本、汉字；互动、学习、通知
 - [x] 首页 / 底部菜单 / 学习 / 个人页布局配置
 - [x] 运营后台接口：绘本、素材（OSS 或本地存储）、分类、推荐、用户、反馈
-- [x] Docker 容器化；9 个 Go 测试文件
+- [x] 运营命令行 pbcli（`cmd/cli`，经 `/v1/admin` 接口，含绘本导入）
+- [x] Docker 容器化；Go 测试含对接真实后端的 CLI 集成测试
 
 **运营后台 (React + TS)**
 - [x] 绘本、素材、分类、推荐、用户、应用配置管理页
